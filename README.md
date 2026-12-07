@@ -1,12 +1,14 @@
 # Kukátko
 
+[English below](#english)
+
 **Koukněte agentovi do hlavy.** Kukátko je prohlížeč konverzací AI agentů pro programování. Ukáže, z čeho se skládal kontext, jak se okno kontextu plnilo krok po kroku, kolik to stálo a kde se agent zasekl.
 
 Běží na **https://kukatko.deeplinkhq.com**. Je to jeden HTML soubor, který běží jen ve vašem prohlížeči: konverzace nikam neodesílá ani neukládá, jen je čte z disku. Funguje i offline, stačí stáhnout `public/index.html` a otevřít ho.
 
 Umí **OpenAI Codex** a **Claude Code** (u obou appka i terminál). OpenCode a další přibudou.
 
-[English below](#english)
+![Přehrávání přes celou obrazovku: okno kontextu hlavního agenta a tří subagentů, příběh a časová osa](docs/screenshots/replay.gif)
 
 ## Co v něm uvidíte
 
@@ -17,6 +19,30 @@ Umí **OpenAI Codex** a **Claude Code** (u obou appka i terminál). OpenCode a d
 - **Detailní pohled:** časová osa příkazů a všech volání modelu, surová data.
 - **Hlavní agent a subagenti:** lišta pod názvem konverzace přepíná mezi hlavním agentem a jeho subagenty, ze subagenta se vrátíte zpět na hlavního agenta. Ve výpisu konverzací jsou subagenti pod svou hlavní konverzací.
 - **Připnuté konverzace:** hvězdičkou ve výpisu (nebo odkazem Připnout pod názvem konverzace) si důležité konverzace připnete nahoru v seznamu. Pamatuje si je jen tento prohlížeč (localStorage, podle ID konverzace).
+
+## Jak to vypadá
+
+Všechny obrázky jsou z ukázkové konverzace vymyšlené pro dokumentaci: Claude Code hledá, proč je export objednávek pomalý, a pustí na to tři subagenty.
+
+**Přehrávání přes celou obrazovku.** Nahoře okno kontextu hlavního agenta a subagentů, kteří zrovna běží, vpravo co se stalo v kroku a příběh, dole časová osa.
+
+![Přehrávání přes celou obrazovku](docs/screenshots/replay-fullscreen.png)
+
+**Příběh.** Každý příkaz s výstupem, chyby červeně, změny souborů jako diff.
+
+![Příběh konverzace](docs/screenshots/story.png)
+
+**Kontext.** Z čeho se skládalo první volání modelu: systémový prompt, nástroje, skilly, CLAUDE.md.
+
+![Složení kontextu](docs/screenshots/context.png)
+
+**Cena.** Kolik stálo každé volání, kolik ušetřila cache a kam šly peníze.
+
+![Cena konverzace](docs/screenshots/cost.png)
+
+**Úvodní stránka.** Všechno běží jen ve vašem prohlížeči.
+
+![Úvodní stránka](docs/screenshots/start.png)
 
 ## Jak ho použít
 
@@ -59,12 +85,16 @@ It runs at **https://kukatko.deeplinkhq.com**. It is a single HTML file that run
 
 Supports **OpenAI Codex** and **Claude Code** (desktop apps and CLIs). OpenCode and others are planned. The interface is in Czech for now, English is on the way.
 
+![Full screen replay: the context window of the main agent and three subagents, the story and the timeline](docs/screenshots/replay.gif)
+
 - **Story:** prompts, every agent step (commands as code with their output), answers, subagents, errors. Filters and search with suggestions.
 - **Context:** the system prompt, tools, skills catalog (where each skill comes from and what the model sees), AGENTS.md or CLAUDE.md, memory and MCP servers, formatted or raw.
 - **Replay:** the context window filling call by call, what each layer takes, compactions, subagents, cache misses, in 2D or as a 3D tower. The timeline zooms (Ctrl + wheel, trackpad pinch, + and - keys). Full screen mode (F) shows the context, the current step and a story that follows the playhead above the timeline.
 - **Main agent and subagents:** a bar under the session title switches between the main agent and its subagents; the list shows subagents under their main session.
 - **Cost:** an estimate based on OpenAI API pricing (Codex) or Anthropic API pricing (Claude Code), including caching.
 - **Pinned sessions:** star a session in the list (or use Pin under the session title) to keep it at the top of the list. Pins are stored only in your browser (localStorage, by session id).
+
+Screenshots of the [story](docs/screenshots/story.png), [context](docs/screenshots/context.png), [cost](docs/screenshots/cost.png) and [full screen replay](docs/screenshots/replay-fullscreen.png) are above in the Czech part. They come from a demo session made up for the documentation.
 
 Open the app, pick your sessions folder and explore: `~/.codex/sessions` for Codex, `~/.claude/projects` for Claude Code (on Windows under `%USERPROFILE%`). Session logs contain everything the agent saw, so be careful when sharing them.
 

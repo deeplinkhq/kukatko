@@ -5,3 +5,4 @@ node_modules/
 *.jsonl
 *.jsonl.zst
 !tests/fixtures/*.jsonl
+.playwright-mcp/
