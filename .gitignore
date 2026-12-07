@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+.env
+# Konverzace agentů do repa nikdy nepatří, obsahují všechno, co agent viděl.
+*.jsonl
+*.jsonl.zst
+!tests/fixtures/*.jsonl
