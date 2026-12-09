@@ -205,6 +205,11 @@
   .tbl.list .dirp { unicode-bidi: isolate; }
   .tbl.list .kidb { background: #18a9c9; color: #fff; }
   .tbl.list .subarrow { color: var(--ink-3); margin-right: 8px; }
+  .tbl.list .tline, .tbl.list .fname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* název souboru se zkracuje zleva: u Codexu je na začátku datum (to je ve sloupci Začátek), na konci ID */
+  .tbl.list .fname { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); margin-top: 3px; direction: rtl; text-align: left; }
+  .tbl.list .fname span { unicode-bidi: isolate; }
+  .tbl.list tr.subrow .fname { margin-left: 22px; }
   .tbl.list tr.subrow td { font-size: 13px; }
   .tbl.list tr.subrow .title { font-weight: 400; color: var(--ink-2); }
   .tbl.list tr.subrow td.c-title { padding-left: 26px; }
@@ -275,6 +280,52 @@
   .work .errs { padding: 0 16px 10px 42px; }
   .work .errs div { font-size: 13px; color: var(--bad); padding: 2px 0; cursor: pointer; }
   .work .errs div:hover { text-decoration: underline; }
+  .tctx { margin: 6px 0 8px; box-shadow: inset 0 0 0 1px var(--line); }
+  .tctx.open { background: var(--surface-2); }
+  .tctx.dim { opacity: .5; }
+  .tctx > .tc-sum { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 14px; cursor: pointer; font-size: 13px; color: var(--ink-2); }
+  .tctx > .tc-sum b { color: var(--ink); font-weight: 600; }
+  .tctx > .tc-sum:hover { background: var(--hover); }
+  .tctx > .tc-sum .chev { width: 16px; color: var(--ink-3); transition: transform .2s; }
+  .tctx.open > .tc-sum .chev { transform: rotate(90deg); }
+  .tc-tg { white-space: nowrap; }
+  .tcbar { position: relative; display: flex; width: 150px; height: 8px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); flex: none; }
+  .tcbar > i, .tc-fill > i { display: block; height: 100%; flex: none; }
+  .tcbar .mk { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink); }
+  .tc-body { display: none; padding: 6px 16px 16px 40px; }
+  .tctx.open .tc-body { display: block; }
+  .tc-grid { display: grid; grid-template-columns: minmax(270px, 350px) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .tc-big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .tc-big b { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tc-big span { font-size: 13px; color: var(--ink-2); }
+  .tc-fill { position: relative; display: flex; height: 20px; margin: 8px 0 8px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .tc-fill > i { min-width: 1px; }
+  .tc-fill .zone { position: absolute; top: 0; bottom: 0; right: 0; background: repeating-linear-gradient(45deg, transparent 0 4px, var(--line-2) 4px 5px); pointer-events: auto; }
+  .tc-fill .mk { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--ink); }
+  .tc-leg { margin-top: 10px; }
+  .tc-leg .lr { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto 58px; gap: 8px; align-items: center; padding: 4px 0; font-size: 12.5px; box-shadow: inset 0 -1px 0 var(--line); }
+  .tc-leg .lr .r { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+  .tc-leg .lr .p { color: var(--ink-3); display: inline-block; min-width: 44px; }
+  .tc-leg .lr .d { color: var(--ink-3); }
+  .tc-leg .sw, .tc-col .sw { width: 10px; height: 10px; }
+  .tc-h { font-size: 13px; font-weight: 700; margin: 16px 0 4px; }
+  .tc-col > .tc-h:first-child, .tc-col > .marker + .tc-h { margin-top: 0; }
+  .tc-sub { margin: 8px 0 2px; }
+  .tc-r, details.tc-d > summary { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 5px 4px; font-size: 13px; box-shadow: inset 0 -1px 0 var(--line); cursor: pointer; }
+  .tc-r.nolink { cursor: default; }
+  .tc-r:not(.nolink):hover, details.tc-d > summary:hover { background: var(--hover); }
+  details.tc-d > summary { list-style: none; }
+  details.tc-d > summary::-webkit-details-marker { display: none; }
+  details.tc-d > summary::before { content: none; display: none; }
+  details.tc-d > summary .l::after { content: " ▸"; color: var(--ink-3); font-size: 11px; }
+  details.tc-d[open] > summary .l::after { content: " ▾"; }
+  .tc-r .x, .tc-d .x { min-width: 0; }
+  .tc-r .sn, .tc-d .sn { display: block; color: var(--ink-3); font-family: var(--mono); font-size: 11.5px; margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tc-r .r, .tc-d .r { color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 12.5px; }
+  .tc-dx { padding: 6px 0 12px 18px; }
+  .tc-dx .io { margin-top: 0; }
+  details.tc-more > summary { cursor: pointer; font-size: 12.5px; color: var(--ink-2); padding: 6px 4px; }
+  @media (max-width: 1000px) { .tc-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; } .tc-body { padding-left: 16px; } }
   .steplist { display: none; padding: 4px 16px 12px; }
   .work.open .steplist { display: block; }
   .step { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; padding: 8px 0; box-shadow: inset 0 -1px 0 var(--line); font-size: 13.5px; }
@@ -752,7 +803,7 @@
     </div>
     <div id="lvList">
       <div class="toolbar">
-        <input type="search" id="listSearch" placeholder="Hledat v zadání, složce, modelu…" aria-label="Hledat">
+        <input type="search" id="listSearch" placeholder="Hledat v zadání, složce, modelu, souboru…" aria-label="Hledat">
         <label class="chk"><input type="checkbox" id="listShowSub"> zobrazit i subagenty</label>
         <label class="chk"><input type="checkbox" id="listPinned"> jen připnuté</label>
         <span class="spacer"></span>
@@ -1963,7 +2014,7 @@ function parseClaude(text, fileName) {
         content.forEach(function (c) {
           if (!c) return;
           if (c.type === 'tool_result') { var ri = attachResult(c, o, ts); var rh = hist('work', weightOf(Array.isArray(c.content) ? c.content : [{ text: textOf(c.content) }]), false, 'Výstup nástroje', ri, null, o.uuid); if (ri) ri.oh = rh; }
-          else if (c.type === 'text' && c.text) hist('sys', c.text.length, false, 'Připomínka harness', null, null, o.uuid);
+          else if (c.type === 'text' && c.text) hist('sys', c.text.length, false, 'Připomínka harness', null, null, o.uuid).text = c.text;
           else if (c.type === 'image') { st.images++; hist('work', 2800, false, 'Obrázek', null, null, o.uuid); }
         });
         continue;
@@ -1981,13 +2032,13 @@ function parseClaude(text, fileName) {
         if (curTurn) curTurn.aborted = 'interrupted';
         var ab = push({ type: 'aborted', ts: ts, reason: /for tool use/.test(txt) ? 'přerušeno během nástroje' : 'přerušeno uživatelem', bad: true });
         S.errors.push(ab);
-        hist('sys', txt.length, false, 'Upozornění: přerušeno', null, null, o.uuid);
+        hist('sys', txt.length, false, 'Upozornění: přerušeno', null, null, o.uuid).text = txt;
         continue;
       }
       if (/^\s*<local-command-std(out|err)>/.test(txt)) {
         var so2 = txt.replace(/<\/?local-command-std(out|err)>/g, '').replace(/\u001b\[[0-9;]*m/g, '').trim();
         if (lastSlash && so2) lastSlash.output = (lastSlash.output ? lastSlash.output + '\n' : '') + so2;
-        if (preDone) hist('sys', txt.length, false, 'Výstup příkazu', null, null, o.uuid); else pre.push(part('cc.command_caveat', 'user', txt, { uuid: o.uuid, label: 'Výstup příkazu' }));
+        if (preDone) hist('sys', txt.length, false, 'Výstup příkazu', null, null, o.uuid).text = txt; else pre.push(part('cc.command_caveat', 'user', txt, { uuid: o.uuid, label: 'Výstup příkazu' }));
         continue;
       }
       var trig = (o.origin && o.origin.kind) || (typeof o.turnOrigin === 'string' ? o.turnOrigin : null) || (/^\s*<task-notification>/.test(txt) ? 'task-notification' : 'human');
@@ -2420,12 +2471,57 @@ if (typeof module !== 'undefined') module.exports = { parseRollout: parseRollout
   }
 
   /* ---------- Navigace ---------- */
+  /* ---------- Historie prohlížeče: zpět a vpřed (šipky, tlačítka myši) ----------
+     Každý pohled je záznam v historii: úvod, seznam, konverzace (podle ID). Soubory zůstávají v paměti stránky,
+     takže se do nich dá vracet bez nového načítání. Po obnovení stránky se načtené soubory ztratí a historie vede na úvod. */
+  var navFromHistory = false;
+  function navKey(st) { return st ? st.v + ':' + (st.id || '') : ''; }
+  function navPush(st) {
+    if (navFromHistory || !window.history || !history.pushState) return;
+    var cur = history.state;
+    if (cur && navKey(cur) === navKey(st)) return;
+    /* u seznamu si zapamatuj stránku a posun, ať se po návratu zpět objeví tam, kde byl */
+    if (cur && cur.v === 'list') { cur = Object.assign({}, cur, { y: window.scrollY, page: state.page }); try { history.replaceState(cur, ''); } catch (e) {} }
+    st.prev = cur ? navKey(cur) : null;
+    try { history.pushState(st, ''); } catch (e) {}
+  }
+  /* Vlastní odkazy zpět: když vedou na předchozí záznam, použij krok zpět v historii (historie pak zbytečně neroste) */
+  function navBackTo(target, fallback) {
+    var cur = window.history && history.state;
+    if (cur && cur.prev && cur.prev === navKey(target)) { history.back(); return; }
+    fallback();
+  }
+  try { if (window.history && history.replaceState) { history.scrollRestoration = 'manual'; history.replaceState({ v: 'start' }, ''); } } catch (e) {}
+  window.addEventListener('popstate', function (e) {
+    var st = e.state || { v: 'start' };
+    state.navSeq = (state.navSeq || 0) + 1;
+    navFromHistory = true;
+    try {
+      if (st.v === 's') {
+        var f = state.family, C = f && st.id ? (f.id === st.id ? f : (f.children || []).filter(function (x) { return x.id === st.id; })[0]) : null;
+        var row = st.id && state.byId ? state.byId[st.id] : null;
+        if (C) showParsed(C);
+        else if (row) openFile(row.file, row, true);
+        else if (state.S && st.id && state.S.id === st.id) renderSession();
+        else if (state.sessions.length) showList();
+        else { stopReplay(); state.S = null; showStart(); }
+      } else if (st.v === 'list' && state.sessions.length) {
+        if (st.page != null) state.page = st.page;
+        showList();
+        if (st.y != null) window.scrollTo(0, st.y);
+      } else { stopReplay(); state.S = null; showStart(); }
+    } finally { navFromHistory = false; }
+  });
+
   function showStart() {
+    navPush({ v: 'start' });
     if (state.rpFs) rpFs(false);
     $('start').classList.remove('hidden'); $('listView').classList.add('hidden'); $('sessionView').classList.add('hidden');
     renderCrumbs(); window.scrollTo(0, 0);
   }
   function showList() {
+    navPush({ v: 'list' });
+    state.navSeq = (state.navSeq || 0) + 1;
     if (state.rpFs) rpFs(false);
     stopReplay();
     $('start').classList.add('hidden'); $('sessionView').classList.add('hidden'); $('listView').classList.remove('hidden');
@@ -2493,7 +2589,9 @@ if (typeof module !== 'undefined') module.exports = { parseRollout: parseRollout
       var agentLbl = mixed && r.agent ? (r.agent === 'claude' ? 'Claude Code' : 'Codex') : '', orig = originLabel(m.originator) || (r.broken ? 'nečitelné' : '');
       var srcCell = agentLbl ? esc(agentLbl) + (orig ? '<span class="faint"> · ' + esc(orig) + '</span>' : '') : esc(orig);
       var full = r.title || '(bez zadání)';
-      var titleCell = r.lazy ? '<span class="faint">Rozbaluji…</span>' : (r._under ? '<span class="subarrow">↳</span>' : '') + '<span class="title"' + tipAttr(esc(short(full, 600))) + '>' + esc(short(full, 200)) + '</span>';
+      var rel = r.file.webkitRelativePath || r.file.name;
+      var titleCell = '<div class="tline">' + (r.lazy ? '<span class="faint">Rozbaluji…</span>' : (r._under ? '<span class="subarrow">↳</span>' : '') + '<span class="title"' + tipAttr(esc(short(full, 600))) + '>' + esc(short(full, 200)) + '</span>') + '</div>' +
+        '<div class="fname"' + tipAttr('Soubor konverzace<br>' + esc(rel)) + '><span dir="ltr">' + esc(r.file.name) + '</span></div>';
       var model = r.model || (m.base_instructions && m.base_instructions.provenance && m.base_instructions.provenance.model) || '';
       /* Celá cesta, při nedostatku místa se zkrátí zleva, název složky na konci zůstane vidět */
       var cwd = (m.cwd || '').replace(/^\/Users\/[^\/]+|^\/home\/[^\/]+/, '~').replace(/[\\\/]+$/, ''), cut = Math.max(cwd.lastIndexOf('/'), cwd.lastIndexOf('\\')) + 1;
@@ -2515,15 +2613,19 @@ if (typeof module !== 'undefined') module.exports = { parseRollout: parseRollout
   }
 
   /* ---------- Otevření konverzace ---------- */
-  function openFile(file, row) {
+  function openFile(file, row, noPush) {
     stopReplay();
+    /* záznam do historie hned při kliknutí (prohlížeč pak krok zpět nepřeskočí), ne až po načtení */
+    if (!noPush) navPush({ v: 's', id: (row && row.id) || idFromName(file.name) });
+    var seq = state.navSeq = (state.navSeq || 0) + 1;
     setStatus(isZst(file.name) ? 'Rozbaluji a čtu konverzaci (' + kb(file.size) + ')…' : 'Čtu konverzaci…');
     readText(file).then(function (text) {
+      if (seq !== state.navSeq) { setStatus(''); return; }
       var S = parseSession(text, file.name);
       text = null;
       /* Subagent otevřený ze seznamu, když už je jeho hlavní konverzace načtená: použij její kopii, ať funguje rychlé přepínání */
       var fam = state.family, same = S.parentId && fam && fam.id === S.parentId ? (fam.children || []).filter(function (C) { return C.id === S.id; })[0] : null;
-      if (same) { showParsed(same); setStatus(''); return; }
+      if (same) { showParsed(same, true); setStatus(''); return; }
       S.row = row;
       if (!S.parentId) { state.family = S; state.agAll = false; }
       state.S = S; state.row = row; state.rp = null; state.ctxOpen = {};
@@ -2587,15 +2689,19 @@ if (typeof module !== 'undefined') module.exports = { parseRollout: parseRollout
   /* state.family je naposledy otevřená hlavní konverzace i s načtenými subagenty, přepínání mezi nimi je proto okamžité. */
   function famOf(S) { var f = state.family; return S && f && (f === S || (f.children || []).indexOf(S) >= 0) ? f : null; }
   function hasParent(S) { if (!S || !S.parentId) return false; var f = famOf(S); return !!(f && f !== S) || !!state.byId[S.parentId]; }
-  function showParsed(S2) {
+  function showParsed(S2, noPush) {
+    if (!noPush) navPush({ v: 's', id: S2.id });
+    state.navSeq = (state.navSeq || 0) + 1;
     stopReplay();
     state.S = S2; state.row = S2.row || null; state.rp = null; state.ctxOpen = {};
     renderSession();
   }
   function openParent() {
-    var S = state.S, f = famOf(S);
-    if (f && f !== S) { showParsed(f); return; }
-    var par = S && state.byId[S.parentId]; if (par) openFile(par.file, par);
+    var S = state.S, f = famOf(S), pid = f && f !== S ? f.id : S && S.parentId;
+    navBackTo({ v: 's', id: pid }, function () {
+      if (f && f !== S) { showParsed(f); return; }
+      var par = S && state.byId[S.parentId]; if (par) openFile(par.file, par);
+    });
   }
   function openKid(i) { var f = famOf(state.S), C = f && f.children[i]; if (C) showParsed(C); }
   function kidName(C) { return C.subagentKind === 'guardian' ? 'Kontrola' : (C.kidNo ? '#' + C.kidNo + ' ' : '') + (C.nickname || 'Subagent'); }
@@ -2683,6 +2789,7 @@ if (typeof module !== 'undefined') module.exports = { parseRollout: parseRollout
       '<span>' + esc(dt(S.startTs)) + '</span><span>' + esc(agentName(S)) + ' · ' + esc(originLabel(m.originator)) + ' ' + esc(m.cli_version || '') + '</span>' +
       (models.length ? '<span>' + esc(models.join(' → ')) + '</span>' : '') +
       (m.cwd ? '<span class="faint"' + tipAttr(esc(m.cwd)) + '>' + esc(short(m.cwd.replace(/^\/Users\/[^\/]+/, '~'), 60)) + '</span>' : '') +
+      (S.file ? '<span class="faint mono" style="font-size:12px"' + tipAttr('Soubor konverzace<br>' + esc((S.row && S.row.file && S.row.file.webkitRelativePath) || S.file)) + '>' + esc(S.file) + '</span>' : '') +
       (S.id && !S.parentId ? '<span>' + pinLink(S.id) + '</span>' : '') + '</div>';
     qsa('#modeSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.mode === state.mode); });
     renderCrumbs(); renderAgentBar(); renderKpis(); renderTabs(); renderView();
@@ -2843,6 +2950,148 @@ if (typeof module !== 'undefined') module.exports = { parseRollout: parseRollout
       (cost ? '<span' + tipAttr('Odhad podle ceníku API') + '>' + money(cost) + '</span>' : '') + (r.aborted ? '<span class="badge bad">přerušen</span>' : '') + '</div><span class="spacer"></span>' +
       (calls.length ? '<button class="btn sm" data-replay-call="' + calls[0].i + '"' + tipAttr('Otevře přehrávání na začátku tohoto tahu') + '>▶ Přehrát tah</button>' : '') + '</div>';
   }
+  /* Kontext v tahu: kolik okna zabíral a co do něj během tahu přibylo (rozbalovací řádek pod hlavičkou tahu) */
+  var TC_LOAD = { sys: 1, tools: 1, skills: 1, agents: 1, mem: 1, user: 1, inherited: 1, compaction: 1, other: 1 };
+  var TC_JUMP = { cmd: 1, exec: 1, call: 1, mcp: 1, file: 1, image: 1, imagegen: 1, ext: 1, user: 1, assistant: 1, subagent: 1, agentmsg: 1, compaction: 1, patchfail: 1 };
+  function compAt(S, k) {
+    var by = {}, sum = 0, inp = S.calls[k].u.input;
+    contextAt(S, k).forEach(function (e) { by[e.cat] = (by[e.cat] || 0) + e.tok; sum += e.tok; });
+    if (inp - sum > inp * 0.01) by.other = (by.other || 0) + inp - sum;
+    return by;
+  }
+  function turnCtx(S, g) {
+    S._tctx = S._tctx || {};
+    if (S._tctx[g.n] !== undefined) return S._tctx[g.n];
+    var calls = turnCalls(S, g.n), r = null;
+    if (calls.length) {
+      var kA = calls[0].i, kB = calls[calls.length - 1].i;
+      r = { kA: kA, kB: kB, start: S.calls[kA].u.input, end: S.calls[kB].u.input, prev: kA > 0 ? S.calls[kA - 1].u.input : null,
+            peak: calls.reduce(function (a, c) { return Math.max(a, c.u.input); }, 0), W: S.windowSize || 0, comp: compAt(S, kB), comp0: compAt(S, kA > 0 ? kA - 1 : kA) };
+      r.base = r.W || S.maxInput || r.peak || 1;
+      r.compactions = g.items.filter(function (it) { return it.type === 'compaction'; });
+    }
+    return (S._tctx[g.n] = r);
+  }
+  function tcSegs(comp, base) {
+    return ORDER.filter(function (k) { return comp[k] > 0; }).map(function (k) { return '<i style="width:' + Math.min(100, 100 * comp[k] / base) + '%;background:' + catColor(k) + '"></i>'; }).join('');
+  }
+  function turnCtxRow(S, g, dim) {
+    var t = turnCtx(S, g); if (!t) return '';
+    var open = !!(state.sf.tcOpen || {})[g.n];
+    var fill = t.W ? (t.start !== t.end ? pct(t.start, t.W) + ' → ' + pct(t.end, t.W) : pct(t.end, t.W)) + ' okna' : tokC(t.end) + ' tokenů';
+    var grow = t.prev != null ? t.end - t.prev : null;
+    return '<div class="tctx' + (open ? ' open' : '') + (dim ? ' dim' : '') + '" data-tctx="' + g.n + '"><div class="tc-sum" data-toggle-tctx' + tipAttr('Kolik kontextového okna model v tomto tahu zabíral a co do kontextu přibylo. Rozbalením uvidíte složení i jednotlivé položky.') + '>' +
+      '<span class="chev">▸</span><b>Kontext</b><span class="tcbar">' + tcSegs(t.comp, t.base) + '<span class="mk" style="left:' + Math.min(100, 100 * t.start / t.base) + '%"></span></span>' +
+      '<span>' + fill + '</span>' + (t.W ? '<span class="faint">' + tokC(t.end) + ' tokenů</span>' : '') +
+      (grow != null && Math.abs(grow) >= 1 ? '<span class="badge' + (grow < 0 ? ' out' : '') + '"' + tipAttr(grow < 0 ? 'Kontext je menší než na konci minulého tahu, nejspíš po kompakci.' : 'O kolik kontext narostl proti poslednímu volání minulého tahu.') + '>' + (grow > 0 ? '+' : '') + tokC(grow) + '</span>' : '') +
+      (t.compactions.length ? '<span class="badge warn">kompakce</span>' : '') +
+      '<span class="spacer"></span><span class="small faint tc-tg">' + (open ? 'sbalit' : 'co v něm je') + '</span></div><div class="tc-body">' + (open ? turnCtxBody(S, g) : '') + '</div></div>';
+  }
+  function partLabel(S, c) {
+    var label = c.kind === 'additional_tools' ? 'Nástroje a jejich schémata (' + (c.tools || []).length + ')' : kindLabel(c.kind);
+    if (c.label && c.kind !== 'additional_tools') label = c.label;
+    if (isSkillKind(c.kind)) label += S.skillCatalog ? ' (' + S.skillCatalog.skills.length + ')' : '';
+    if (c.kind === 'agents_md.instructions') { var am = /AGENTS\.md instructions for (.+)/.exec(c.text); if (am) label = 'AGENTS.md · ' + am[1].replace(/^\/Users\/[^\/]+/, '~'); }
+    return label;
+  }
+  function actLabel(it) {
+    if (!it) return '';
+    if (it.type === 'cmd') return '$ ' + short(it.cmd, 120);
+    if (it.type === 'mcp') return 'MCP ' + (it.server || '') + ' · ' + (it.tool || '');
+    if (it.type === 'call') {
+      if (it.spawn) return 'Subagent: ' + (it.spawn.taskName || '');
+      var inp = it.input, o = null;
+      if (inp && typeof inp === 'object') o = inp; else if (typeof inp === 'string' && /^\s*\{/.test(inp)) { try { o = JSON.parse(inp); } catch (e) { o = null; } }
+      var arg = o ? ['file_path', 'path', 'cmd', 'command', 'pattern', 'url', 'query', 'skill', 'description'].map(function (k) { return typeof o[k] === 'string' ? o[k] : (Array.isArray(o[k]) ? o[k].join(' ') : ''); }).filter(Boolean)[0] : null;
+      var pf = !o && typeof inp === 'string' && /\*\*\* (?:Update|Add|Delete) File: (.+)/.exec(inp);
+      if (pf) arg = pf[1].trim();
+      return it.name + ' ' + short(String(arg != null ? arg : (typeof inp === 'string' ? inp : JSON.stringify(inp || ''))).replace(/^\/Users\/[^\/]+|^\/home\/[^\/]+/, '~'), 100);
+    }
+    if (it.type === 'exec') return 'Skript agenta';
+    if (it.type === 'file') return 'Změna souborů: ' + it.files.map(function (f) { return f.path.split('/').pop(); }).join(', ');
+    if (it.type === 'ext') return 'Hledání na webu';
+    if (it.type === 'image') return 'Prohlédnutý obrázek';
+    return it.type;
+  }
+  function tcLine(sw, label, sn, right) {
+    return '<span class="sw" style="background:' + sw + '"></span><span class="x"><span class="l">' + label + '</span>' + (sn ? '<span class="sn">' + esc(sn) + '</span>' : '') + '</span><span class="r">' + right + '</span>';
+  }
+  function tcEntry(S, e, rightExtra) {
+    var it = e.item, text = e.text || (it && (it.text || it.prompt)) || '';
+    var label = esc(e.label || cat(e.cat)[0]), sn = short(String(text).replace(/\s+/g, ' ').trim(), 110), right = tok(e.tok) + (rightExtra || '');
+    if (it && it.idx != null && TC_JUMP[it.type]) return '<div class="tc-r" data-jump="' + it.idx + '"' + tipAttr('Ukázat v příběhu') + '>' + tcLine(catColor(e.cat), label, sn, right) + '</div>';
+    if (text) return '<details class="tc-d"><summary>' + tcLine(catColor(e.cat), label, sn, right) + '</summary><div class="tc-dx">' + ioBlock('Text, který model dostal', text, { lines: 8 }) + '</div></details>';
+    return '<div class="tc-r nolink">' + tcLine(catColor(e.cat), label, sn, right) + '</div>';
+  }
+  function tcMore(rows, label) {
+    if (rows.length <= 10) return rows.join('');
+    return rows.slice(0, 10).join('') + '<details class="tc-more"><summary>' + label(rows.length - 10) + '</summary>' + rows.slice(10).join('') + '</details>';
+  }
+  function turnCtxBody(S, g) {
+    var t = turnCtx(S, g); if (!t) return '';
+    var ents = S.hist.filter(function (e) { return e.out ? (e.callOut >= t.kA && e.callOut <= t.kB) : (e.inFrom >= t.kA && e.inFrom <= t.kB); });
+    var initial = t.kA === 0 ? ents.filter(function (e) { return !e.out && e.inFrom === 0; }) : [];
+    var ctxH = S.context.map(function (c) { return c.h; });
+    ents = ents.filter(function (e) { return initial.indexOf(e) < 0 || (e.cat !== 'inherited' && ctxH.indexOf(e) < 0); });
+    var W = t.W, base = t.base, h = '<div class="tc-grid"><div class="tc-col">';
+    /* Zaplnění okna a složení na konci tahu */
+    h += '<div class="tc-big"><b>' + (W ? pct(t.end, W) : tokC(t.end)) + '</b><span>' + (W ? tokC(t.end) + ' z ' + tokC(W) + ' tokenů okna' : 'tokenů, velikost okna neznám') + '</span></div>' +
+      '<div class="tc-fill">' + tcSegs(t.comp, base).replace(/<i /g, '<i class="sg" ') +
+      (W && compactFrac(S) ? '<span class="zone" style="left:' + (100 * compactFrac(S)) + '%"' + tipAttr('Pásmo, kde ' + agentName(S) + ' spouští automatickou kompakci.') + '></span>' : '') +
+      (t.start !== t.end ? '<span class="mk" style="left:' + Math.min(100, 100 * t.start / base) + '%"' + tipAttr('Tady tah začínal: ' + tokC(t.start) + ' tokenů') + '></span>' : '') + '</div>' +
+      '<div class="small muted">' + (t.start !== t.end ? 'První volání modelu v tahu mělo ' + tokC(t.start) + ' tokenů' + (W ? ' (' + pct(t.start, W) + ' okna)' : '') + ', poslední ' + tokC(t.end) + ' tokenů.' : 'Jediné volání modelu v tahu mělo ' + tokC(t.end) + ' tokenů.') + (t.peak > t.end ? ' Nejvíc ' + tokC(t.peak) + ' tokenů' + (W ? ' (' + pct(t.peak, W) + ')' : '') + '.' : '') + (t.start !== t.end ? ' Svislá čárka na pruhu ukazuje začátek tahu.' : '') + '</div>';
+    h += '<div class="tc-leg">' + ORDER.filter(function (k) { return t.comp[k] > 0 || t.comp0[k] > 0; }).map(function (k) {
+      var d = (t.comp[k] || 0) - (t.comp0[k] || 0), now = t.comp[k] || 0;
+      return '<div class="lr"><span class="sw" style="background:' + catColor(k) + '"></span><span>' + esc(cat(k)[0]) + '</span><span class="r">' + tok(now) + (W ? ' <span class="p">' + pct(now, W) + '</span>' : '') + '</span><span class="r d">' + (Math.abs(d) >= 1 && (t.kA > 0 || t.start !== t.end) ? (d > 0 ? '+' : '') + tokC(d) : '') + '</span></div>';
+    }).join('') + '</div><div class="small faint" style="margin-top:6px">Složení při posledním volání modelu v tahu. Vpravo změna proti ' + (t.kA > 0 ? 'poslednímu volání minulého tahu' : 'prvnímu volání') + '. Velikosti částí jsou dopočítané z počtu znaků tak, aby součet seděl na tokeny z logu.</div>';
+    h += '</div><div class="tc-col">';
+    t.compactions.forEach(function (cp) {
+      h += '<div class="marker" style="margin:0 0 10px">🗜 <b>Kompakce v tomto tahu</b><span>' + (cp.before ? 'Kontext měl ' + tokC(cp.before) + ' tokenů' + (cp.after ? ', po kompakci ' + tokC(cp.after) : '') + '. ' : '') + 'Historie se nahradila shrnutím.</span></div>';
+    });
+    /* Počáteční kontext: systémový prompt, nástroje, skilly, AGENTS.md / CLAUDE.md, paměť */
+    if (initial.length) {
+      var inh = initial.filter(function (e) { return e.cat === 'inherited'; });
+      h += '<h5 class="tc-h">Na začátku konverzace model dostal</h5>' + S.context.map(function (c, i) {
+        var label = esc(partLabel(S, c)), sn = c.kind === 'additional_tools' ? (c.tools || []).slice(0, 8).map(function (x) { return x.name; }).join(', ') : short((stripTag(c.text) || { inner: c.text }).inner.replace(/\s+/g, ' ').trim(), 110);
+        var right = tok(c.tokEst) + (W ? ' <span class="faint">' + pct(c.tokEst, W) + '</span>' : '');
+        return '<details class="tc-d"><summary>' + tcLine(catColor(partGroup(c)), label, sn, right) + '</summary><div class="tc-dx">' + ioBlock('Text, který model dostal', c.text, { lines: 8 }) + '<a href="#" class="small" data-ctx-part="' + i + '">Formátovaně v záložce Kontext ›</a></div></details>';
+      }).join('') + (inh.length ? '<div class="tc-r nolink">' + tcLine(catColor('inherited'), 'Převzato od rodiče (' + inh.length + ' ' + plural(inh.length, 'položka', 'položky', 'položek') + ')', 'Rozvětvený subagent dostal celou dosavadní historii hlavního agenta.', tok(inh.reduce(function (a, e) { return a + e.tok; }, 0))) + '</div>' : '');
+    }
+    var loaded = ents.filter(function (e) { return !e.out && TC_LOAD[e.cat]; });
+    if (loaded.length) h += '<h5 class="tc-h">' + (initial.length ? 'Během tahu se do kontextu načetlo' : 'Do kontextu se načetlo') + '</h5>' + tcMore(loaded.map(function (e) { return tcEntry(S, e); }), function (n) { return 'a dalších ' + n + ' ' + plural(n, 'položka', 'položky', 'položek'); });
+    var outsW = ents.filter(function (e) { return !e.out && e.cat === 'work'; }), callsW = ents.filter(function (e) { return e.out && e.cat === 'work'; });
+    var subs = ents.filter(function (e) { return e.cat === 'subagent'; });
+    if (outsW.length || callsW.length) {
+      var sumT = function (l) { return l.reduce(function (a, e) { return a + e.tok; }, 0); };
+      h += '<h5 class="tc-h">Práce agenta</h5>' +
+        (outsW.length ? '<div class="tc-r nolink">' + tcLine(catColor('work'), 'Výstupy nástrojů a příkazů · ' + outsW.length + '×', '', tok(sumT(outsW))) + '</div>' : '') +
+        (callsW.length ? '<div class="tc-r nolink">' + tcLine(catColor('work'), 'Volání nástrojů, která model napsal · ' + callsW.length + '×', '', tok(sumT(callsW))) + '</div>' : '');
+      var big = outsW.slice().sort(function (a, b) { return b.tok - a.tok; }).slice(0, 5).filter(function (e) { return e.tok >= 1; });
+      if (big.length) h += '<div class="small faint tc-sub">Největší výstupy</div>' + big.map(function (e) {
+        var it = e.item, lab = esc(short(actLabel(it) || e.label, 120));
+        return it && it.idx != null ? '<div class="tc-r" data-jump="' + it.idx + '"' + tipAttr('Ukázat krok v příběhu') + '>' + tcLine(it.bad ? 'var(--bad)' : catColor('work'), lab, '', tok(e.tok)) + '</div>' : '<div class="tc-r nolink">' + tcLine(catColor('work'), lab, '', tok(e.tok)) + '</div>';
+      }).join('');
+    }
+    if (subs.length) h += '<h5 class="tc-h">Od subagentů</h5>' + subs.map(function (e) { return tcEntry(S, e); }).join('');
+    var asst = ents.filter(function (e) { return e.out && e.cat === 'assistant'; }), reas = ents.filter(function (e) { return e.out && e.cat === 'reasoning'; });
+    if (asst.length || reas.length) {
+      var sumA = asst.reduce(function (a, e) { return a + e.tok; }, 0), sumR = reas.reduce(function (a, e) { return a + e.tok; }, 0);
+      h += '<h5 class="tc-h">Model vygeneroval</h5>' +
+        (asst.length ? '<div class="tc-r nolink">' + tcLine(catColor('assistant'), 'Zprávy a odpověď · ' + asst.length + '×', '', tok(sumA)) + '</div>' : '') +
+        (reas.length ? '<div class="tc-r nolink">' + tcLine(catColor('reasoning'), (isClaude(S) ? 'Uvažování (skryté)' : 'Uvažování (zašifrované)') + ' · ' + reas.length + '×', '', tok(sumR)) + '</div>' : '');
+    }
+    h += '<div class="small faint" style="margin-top:12px">Celý rozpad je v záložce <a href="#" data-goto-tab="kontext">Kontext</a>, vývoj krok po kroku v <a href="#" data-replay-call="' + S.calls[t.kA].i + '">Přehrávání</a>.</div>';
+    return h + '</div></div>';
+  }
+  function toggleTctx(box, open) {
+    var n = +box.dataset.tctx, S = state.S;
+    if (open == null) open = !box.classList.contains('open');
+    state.sf.tcOpen = state.sf.tcOpen || {}; state.sf.tcOpen[n] = open;
+    var body = box.querySelector('.tc-body');
+    if (open && !body.innerHTML) { var g = storyGroups(S).filter(function (x) { return x.n === n; })[0]; if (g) body.innerHTML = turnCtxBody(S, g); }
+    box.classList.toggle('open', open);
+    var tg = box.querySelector('.tc-tg'); if (tg) tg.textContent = open ? 'sbalit' : 'co v něm je';
+  }
   function filterDescr(sf) {
     var p = [];
     if (sf.cat !== 'all') p.push('filtru <b>' + esc(SCATS.filter(function (c) { return c[0] === sf.cat; })[0][1]) + '</b>');
@@ -2866,7 +3115,7 @@ if (typeof module !== 'undefined') module.exports = { parseRollout: parseRollout
       var subMark = function (sb) { if (!filtering) return ''; var ok = (sf.cat === 'all' || sf.cat === 'sub') && (!sf.q || (sf.q.kind === 'sub' && (sb.taskName || sb.path) === sf.q.label) || (textQ && String((sb.taskName || '') + ' ' + (sb.finalAnswer || '')).toLowerCase().indexOf(textQ) >= 0)); if (sf.cat === 'sub' && !sf.q) ok = true; return ok ? 'hit' : 'dim'; };
       var anyHit = !filtering || (hits && hits.length) || marksU.concat(marksF).indexOf('hit') >= 0 || subs.some(function (sb) { return subMark(sb) === 'hit'; });
       if (filtering && hits.length) { nTurns++; nHit += hits.length; }
-      h += '<div class="turn" id="turn-' + g.n + '">' + (anyHit ? turnHead(S, g) : turnHead(S, g).replace('class="turn-head"', 'class="turn-head dim"'));
+      h += '<div class="turn" id="turn-' + g.n + '">' + (anyHit ? turnHead(S, g) : turnHead(S, g).replace('class="turn-head"', 'class="turn-head dim"')) + turnCtxRow(S, g, !anyHit);
       users.forEach(function (u, i) { h += bubble(esc(u.who || 'Zadání'), u, 'user', false, marksU[i]); });
       if (steps.length) h += workBlock(S, g, steps, hits);
       finals.forEach(function (f, i) { h += bubble('Odpověď agenta', f, 'assistant', true, marksF[i]); });
@@ -3306,10 +3555,7 @@ if (typeof module !== 'undefined') module.exports = { parseRollout: parseRollout
     qsa('#gridSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.g === mode); });
   }
   function partHtml(S, c, i, totalTok) {
-    var g = partGroup(c), label = c.kind === 'additional_tools' ? 'Nástroje a jejich schémata (' + (c.tools || []).length + ')' : kindLabel(c.kind);
-    if (c.label && c.kind !== 'additional_tools') label = c.label;
-    if (isSkillKind(c.kind)) label += S.skillCatalog ? ' (' + S.skillCatalog.skills.length + ')' : '';
-    if (c.kind === 'agents_md.instructions') { var am = /AGENTS\.md instructions for (.+)/.exec(c.text); if (am) label = 'AGENTS.md · ' + am[1].replace(/^\/Users\/[^\/]+/, '~'); }
+    var g = partGroup(c), label = partLabel(S, c);
     var snip = c.kind === 'additional_tools' ? (c.tools || []).slice(0, 8).map(function (t) { return t.name; }).join(', ') : short((stripTag(c.text) || { inner: c.text }).inner, 120);
     return '<div class="part" id="part-' + i + '"><div class="ph" data-part="' + i + '"><span class="ord">' + (i + 1) + '</span><span class="sw" style="background:' + catColor(g) + '"></span><span class="lbl"><b>' + esc(label) + '</b>' + (c.fromMeta ? ' <span class="badge out">ze session_meta</span>' : '') + (c.estimated ? ' <span class="badge warn"' + tipAttr('Část v logu není, velikost je dopočítaná ze vstupních tokenů prvního volání.') + '>odhad</span>' : '') + (c.fromSnapshot ? ' <span class="badge out"' + tipAttr('Starší verze Claude Code: text je z prompt_snapshot, ne z požadavku.') + '>ze snímku</span>' : '') + '<span class="sn">' + esc(snip) + '</span></span><span class="badge out"' + tipAttr('Kdo část do kontextu vložil') + '>' + esc(provLabel(c)) + '</span><span class="tok"><b>' + tok(c.tokEst) + '</b> <span class="faint">' + pct(c.tokEst, totalTok) + '</span></span><span class="chev">▸</span></div><div class="pb"></div></div>';
   }
@@ -3922,7 +4168,7 @@ if (typeof module !== 'undefined') module.exports = { parseRollout: parseRollout
     if (k === 0) h += '<div class="small muted">Model dostal počáteční kontext (systémový prompt, nástroje, skilly, ' + (isClaude(Sx) ? 'CLAUDE.md' : 'AGENTS.md') + ', paměť) a první zadání. Rozpad je v záložce <a href="#" data-goto-tab="kontext">Kontext</a>.</div>';
     if (acts.length) {
       h += '<h4>Mezitím ' + agentName(Sx) + ' vykonal</h4>' + acts.slice(0, 8).map(function (it) {
-        var label = it.type === 'cmd' ? '$ ' + short(it.cmd, 120) : it.type === 'mcp' ? 'MCP ' + (it.server || '') + ' · ' + (it.tool || '') : it.type === 'call' ? (it.spawn ? 'Subagent: ' + (it.spawn.taskName || '') : it.name + ' ' + short(it.input, 100)) : it.type === 'file' ? 'Změna souborů: ' + it.files.map(function (f) { return f.path.split('/').pop(); }).join(', ') : it.type === 'ext' ? 'Hledání na webu' : it.type === 'image' ? 'Prohlédnutý obrázek' : it.type;
+        var label = actLabel(it);
         return '<div class="ni"><span class="sw" style="background:' + (it.bad ? 'var(--bad)' : catColor('work')) + '"></span><span class="x"' + (it.bad ? ' style="color:var(--bad)"' : '') + '>' + esc(label) + (it.bad ? ' · chyba' : '') + '</span><span class="r">' + (it.durationMs ? dur(it.durationMs) : '') + '</span></div>';
       }).join('') + (acts.length > 8 ? '<div class="small faint">a dalších ' + (acts.length - 8) + '</div>' : '');
     }
@@ -4341,8 +4587,8 @@ if (typeof module !== 'undefined') module.exports = { parseRollout: parseRollout
   document.addEventListener('click', function (e) {
     var t = e.target, a;
     if ((a = t.closest('#homeLink'))) { e.preventDefault(); if (state.sessions.length) showList(); else showStart(); return; }
-    if ((a = t.closest('[data-nav="list"]'))) { e.preventDefault(); showList(); return; }
-    if ((a = t.closest('[data-nav="start"]'))) { e.preventDefault(); stopReplay(); state.S = null; showStart(); return; }
+    if ((a = t.closest('[data-nav="list"]'))) { e.preventDefault(); navBackTo({ v: 'list' }, showList); return; }
+    if ((a = t.closest('[data-nav="start"]'))) { e.preventDefault(); navBackTo({ v: 'start' }, function () { stopReplay(); state.S = null; showStart(); }); return; }
     if ((a = t.closest('[data-copy]'))) { copyText(a.dataset.copy, a); return; }
     if ((a = t.closest('#osSeg [data-os]'))) { renderPaths(a.dataset.os); return; }
     if ((a = t.closest('#agSeg [data-ag]'))) { renderPaths(null, a.dataset.ag); return; }
@@ -4366,6 +4612,8 @@ if (typeof module !== 'undefined') module.exports = { parseRollout: parseRollout
     if ((a = t.closest('#modeSeg [data-mode]'))) { state.mode = a.dataset.mode; try { localStorage.setItem('cv-mode', state.mode); } catch (er) {} qsa('#modeSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.mode === state.mode); }); renderKpis(); renderTabs(); renderView(true); return; }
     if ((a = t.closest('[data-tab]'))) { selectTab(a.dataset.tab); return; }
     if ((a = t.closest('[data-goto-tab]'))) { e.preventDefault(); selectTab(a.dataset.gotoTab); return; }
+    if ((a = t.closest('[data-toggle-tctx]'))) { toggleTctx(a.closest('.tctx')); return; }
+    if ((a = t.closest('[data-ctx-part]'))) { e.preventDefault(); var cpi = +a.dataset.ctxPart; selectTab('kontext'); togglePart(cpi, true); var cpe = $('part-' + cpi); if (cpe) cpe.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
     if ((a = t.closest('[data-toggle-work]'))) { var w = a.closest('.work'); if (w.classList.contains('open')) closeWork(w); else openWork(w); return; }
     if ((a = t.closest('[data-scat]'))) { state.sf.cat = a.dataset.scat; qsa('[data-scat]').forEach(function (b) { b.classList.toggle('on', b === a); }); renderStoryList(); return; }
     if ((a = t.closest('[data-sclear]'))) { clearStoryFilter(); return; }
@@ -4378,7 +4626,7 @@ if (typeof module !== 'undefined') module.exports = { parseRollout: parseRollout
     if ((a = t.closest('[data-jump-sub]'))) { var sc = $('sub-' + a.dataset.jumpSub); if (sc) { sc.scrollIntoView({ block: 'center', behavior: 'smooth' }); sc.classList.remove('flash'); void sc.offsetWidth; sc.classList.add('flash'); } return; }
     if ((a = t.closest('[data-unclamp]'))) { var prevEl = a.previousElementSibling; if (prevEl) prevEl.classList.remove('clamp'); a.remove(); return; }
     if ((a = t.closest('[data-unclamp-ds]'))) { a.classList.toggle('cl'); return; }
-    if ((a = t.closest('[data-replay-call]'))) { state.pendingCall = +a.dataset.replayCall; if (state.rp) state.rp.j = Math.max(0, state.rp.steps.findIndex(function (st) { return st.main && st.k === state.pendingCall; })); selectTab('prehravani'); return; }
+    if ((a = t.closest('[data-replay-call]'))) { e.preventDefault(); state.pendingCall = +a.dataset.replayCall; if (state.rp) state.rp.j = Math.max(0, state.rp.steps.findIndex(function (st) { return st.main && st.k === state.pendingCall; })); selectTab('prehravani'); return; }
     if ((a = t.closest('[data-replay-turn]'))) { var c0 = state.S.calls.filter(function (c) { return String(c.turn) === a.dataset.replayTurn; })[0]; if (c0) { state.pendingCall = c0.i; selectTab('prehravani'); } return; }
     if ((a = t.closest('[data-cost-call]'))) { state.pendingCall = +a.dataset.costCall; selectTab('prehravani'); return; }
     if ((a = t.closest('#gridSeg [data-g]'))) { if (!a.disabled) renderGrid(state.S, a.dataset.g); return; }

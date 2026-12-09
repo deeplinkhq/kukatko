@@ -75,11 +75,21 @@ Each `hist` entry is one piece of the prompt (a message, a tool result, the tool
 
 Compaction removes every alive entry except those marked `keep` (Claude Code system prompt and tools) and messages the agent explicitly preserved, then adds the summary. In Claude Code a model switch also removes earlier reasoning blocks, because the API drops thinking blocks written by another model.
 
+### Context per turn in the story
+
+Each turn in the story has a collapsed "Kontext" row under its heading (`turnCtxRow`, `turnCtxBody`). Collapsed, it shows how full the window was at the first and the last call of the turn and how much the context grew since the last call of the previous turn. Expanded, it shows the breakdown by category at the last call of the turn (`compAt(S, k)`, a sum over `contextAt`) with the change per category, and the `hist` entries the turn added: inputs with `inFrom` between the first and the last call of the turn, outputs whose `callOut` falls in that range. Loaded pieces (prompts, harness reminders, CLAUDE.md, skill bodies) can be expanded to their text or jump to the step; work is summed up with the largest tool outputs listed. The turn with call 0 lists the initial context (`S.context`) instead of its raw entries. The body is rendered on first open and the open state survives filtering.
+
+Entries that carry text without a story item (Claude Code reminders inside tool results, interruption notices, command output) keep it in `e.text`.
+
 ## Subagents
 
 Subagents live in separate files. In the list view, `relink()` connects them through `meta.parent_thread_id`. When a session opens, `loadChildren()` reads the matching files, parses them with the same parser and attaches them as `S.children`. The replay merges child calls into the timeline by timestamp, the cost tab adds their cost, and the story shows a card under the turn that spawned them.
 
 Children are numbered by start time (`kidNo`, shown as `#1`, `#2`, ...) because Claude Code subagents of the same type share a name. The last opened main session is kept in `state.family` together with its parsed children, so the agent bar under the title switches between the main agent and its subagents without parsing again. A subagent's back link leads to its main agent, not to the list. In the list, subagent rows are grouped under their main session when they are shown.
+
+## Browser history
+
+The start page, the list and each opened session are browser history entries (`navPush`, `popstate`), so the browser's back and forward buttons, mouse buttons and keyboard shortcuts work. Entries hold only a view and a session id; the files stay in the page's memory, so going back does not read anything again. The list entry remembers its page and scroll position. Kukátko's own back links (to the list, to the main agent) step back in history when they lead to the previous entry, so moving around does not pile up entries. After a reload the loaded files are gone and history falls back to the start page.
 
 ## Full screen replay
 

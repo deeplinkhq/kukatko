@@ -12,7 +12,7 @@ Umí **OpenAI Codex** a **Claude Code** (u obou appka i terminál). OpenCode a d
 
 ## Co v něm uvidíte
 
-- **Příběh:** zadání, práce agenta krok po kroku (příkazy jako kód a pod nimi výstup), odpovědi, subagenti, chyby a přerušení. Filtry a hledání se zvýrazněním a našeptáváním skillů, nástrojů, příkazů a souborů.
+- **Příběh:** zadání, práce agenta krok po kroku (příkazy jako kód a pod nimi výstup), odpovědi, subagenti, chyby a přerušení. Filtry a hledání se zvýrazněním a našeptáváním skillů, nástrojů, příkazů a souborů. U každého tahu rozbalovací přehled kontextu: kolik procent okna zabíral, z čeho se skládal a co v tahu přibylo (systémový prompt, AGENTS.md / CLAUDE.md, skilly, výstupy nástrojů).
 - **Kontext:** co model dostal, než začal: systémový prompt, nástroje, katalog skillů (odkud který skill je a co z něj model vidí), AGENTS.md nebo CLAUDE.md, paměť, MCP servery. U každé části čitelná podoba i přesný text.
 - **Přehrávání:** jak se okno kontextu plní volání po volání, kolik která vrstva zabírá, kdy přijde kompakce a co dělají subagenti. Časová osa s tahy, chybami, skilly a výpadky cache, kterou si můžete přiblížit (Ctrl + kolečko, gesto na touchpadu, klávesy + a -), ve 2D i jako 3D věž. Subagenti, kteří zrovna běží, jsou vedle hlavního agenta v posuvném pásu. Tlačítkem Celá obrazovka (klávesa F) se přehrávání otevře bez navigace: nahoře kontext, co se stalo v kroku a příběh, který jede s přehráváním, dole časová osa.
 - **Cena:** odhad podle ceníku OpenAI API (Codex) nebo Anthropic API (Claude Code) včetně cache, kam šly peníze a proč je první krok drahý.
@@ -87,7 +87,7 @@ Supports **OpenAI Codex** and **Claude Code** (desktop apps and CLIs). OpenCode 
 
 ![Full screen replay: the context window of the main agent and three subagents, the story and the timeline](docs/screenshots/replay.gif)
 
-- **Story:** prompts, every agent step (commands as code with their output), answers, subagents, errors. Filters and search with suggestions.
+- **Story:** prompts, every agent step (commands as code with their output), answers, subagents, errors. Filters and search with suggestions. Each turn has a collapsible context summary: how full the window was, what it was made of and what the turn added (system prompt, AGENTS.md / CLAUDE.md, skills, tool output).
 - **Context:** the system prompt, tools, skills catalog (where each skill comes from and what the model sees), AGENTS.md or CLAUDE.md, memory and MCP servers, formatted or raw.
 - **Replay:** the context window filling call by call, what each layer takes, compactions, subagents, cache misses, in 2D or as a 3D tower. The timeline zooms (Ctrl + wheel, trackpad pinch, + and - keys). Full screen mode (F) shows the context, the current step and a story that follows the playhead above the timeline.
 - **Main agent and subagents:** a bar under the session title switches between the main agent and its subagents; the list shows subagents under their main session.
