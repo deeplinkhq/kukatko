@@ -780,7 +780,7 @@
         <div class="privacy">Prohlížeč se může zeptat, jestli soubory „nahrát“. Jen se přečtou na stránce, nikam neodcházejí. Konverzace ale obsahují všechno, co agent viděl, včetně obsahu souborů, takže je nesdílejte bez rozmyslu.</div>
       </div>
       <div class="card">
-        <div class="row" style="margin-bottom:6px"><h3 class="sec" style="margin:0">Kde konverzace najdete</h3><span class="spacer"></span><span class="seg" id="agSeg"><button data-ag="codex">Codex</button><button data-ag="claude">Claude Code</button></span><span class="seg" id="osSeg"><button data-os="win">Windows</button><button data-os="mac">Mac</button></span></div>
+        <div class="row" style="margin-bottom:6px"><h3 class="sec" style="margin:0">Kde konverzace najdete</h3><span class="spacer"></span><span class="row"><span class="seg" id="agSeg"><button data-ag="codex">Codex</button><button data-ag="claude">Claude Code</button></span><span class="seg" id="osSeg"><button data-os="win">Windows</button><button data-os="mac">Mac</button><button data-os="linux">Linux</button></span></span></div>
         <div id="pathRows"></div>
         <ol class="steps" id="pathSteps"></ol>
         <div class="small faint" style="margin-top:12px" id="pathNote"></div>
@@ -4546,7 +4546,11 @@ if (typeof module !== 'undefined') module.exports = { parseRollout: parseRollout
   /* ---------- Cesty ke konverzacím ---------- */
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function dayPath(d, sep) { return [d.getFullYear(), pad(d.getMonth() + 1), pad(d.getDate())].join(sep); }
-  var pathSel = { os: /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent) ? 'mac' : 'win', ag: 'codex' };
+  function detectOs() {
+    if (/Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent)) return 'mac';
+    return /Linux|X11|CrOS/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent) ? 'linux' : 'win';
+  }
+  var pathSel = { os: detectOs(), ag: 'codex' };
   function renderPaths(os, ag) {
     if (os) pathSel.os = os; if (ag) pathSel.ag = ag;
     os = pathSel.os; ag = pathSel.ag;
@@ -4554,7 +4558,7 @@ if (typeof module !== 'undefined') module.exports = { parseRollout: parseRollout
     var win = os === 'win', sep = win ? '\\' : '/', rows, note;
     if (ag === 'claude') {
       var cb = win ? '%USERPROFILE%\\.claude\\projects' : '~/.claude/projects';
-      rows = [['Všechny konverzace', cb], ['Jeden projekt', cb + sep + (win ? 'C--Users-jmeno-projekt' : '-Users-jmeno-projekt')]];
+      rows = [['Všechny konverzace', cb], ['Jeden projekt', cb + sep + (win ? 'C--Users-jmeno-projekt' : os === 'linux' ? '-home-jmeno-projekt' : '-Users-jmeno-projekt')]];
       note = 'Terminál i appka Claude ukládají konverzace do stejné složky, každý projekt má podsložku pojmenovanou podle cesty (lomítka jsou pomlčky). Subagenti jsou v podsložce <code>subagents</code> u každé konverzace. Pokud máte nastavené <code>CLAUDE_CONFIG_DIR</code>, hledejte <code>projects</code> tam.';
     } else {
       var base = win ? '%USERPROFILE%\\.codex\\sessions' : '~/.codex/sessions';
@@ -4565,6 +4569,8 @@ if (typeof module !== 'undefined') module.exports = { parseRollout: parseRollout
     $('pathNote').innerHTML = note;
     $('pathSteps').innerHTML = win
       ? '<li>Zkopírujte cestu tlačítkem Kopírovat.</li><li>Klikněte na <b>Vybrat složku s konverzacemi</b>.</li><li>V okně klikněte do adresního řádku (nebo <span class="kbd">Ctrl+L</span>), vložte <span class="kbd">Ctrl+V</span> a potvrďte <span class="kbd">Enter</span>.</li><li>Potvrďte <b>Vybrat složku</b> a v dotazu prohlížeče <b>Nahrát</b> (nic se neodesílá).</li>'
+      : os === 'linux'
+      ? '<li>Zkopírujte cestu tlačítkem Kopírovat.</li><li>Klikněte na <b>Vybrat složku s konverzacemi</b>.</li><li>V okně stiskněte <span class="kbd">Ctrl+L</span>, vložte celou cestu <span class="kbd">Ctrl+V</span> a teprve pak stiskněte <span class="kbd">Enter</span>, který výběr většinou rovnou potvrdí. Složka <code>' + (ag === 'claude' ? '.claude' : '.codex') + '</code> je skrytá, při ručním procházení ji zobrazí <span class="kbd">Ctrl+H</span>.</li><li>Pokud okno zůstalo otevřené, potvrďte výběr tlačítkem. V dotazu prohlížeče zvolte <b>Nahrát</b> (nic se neodesílá).</li>'
       : '<li>Zkopírujte cestu tlačítkem Kopírovat.</li><li>Klikněte na <b>Vybrat složku s konverzacemi</b>.</li><li>V okně stiskněte <span class="kbd">Cmd+Shift+G</span>, vložte <span class="kbd">Cmd+V</span> a potvrďte <span class="kbd">Enter</span>.' + (ag === 'claude' ? ' Složka <code>.claude</code> je skrytá, zkratka ji otevře i tak.' : '') + '</li><li>Potvrďte <b>Nahrát</b> (nic se neodesílá).</li>';
     qsa('#osSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.os === os); });
     qsa('#agSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.ag === ag); });
